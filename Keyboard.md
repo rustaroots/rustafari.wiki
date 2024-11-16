@@ -1,158 +1,205 @@
-# `Keyboard` Class Documentation
+# `Keyboard` Class and Constants Documentation
 
-The `Keyboard` class extends the `Dom` class, adding functionality for handling keyboard-related events such as key presses, key releases, and more. This makes it easy to create interactive web applications that respond to keyboard input.
-
-## **Overview**
-
-The `Keyboard` class enhances the `Dom` class by adding methods specifically for listening to keyboard events. It simplifies detecting specific key presses or general keyboard input, providing flexibility and ease of use.
+The `Keyboard` class extends the `Dom` class, adding utility methods for handling keyboard events. It provides an intuitive way to listen for key presses, releases, and more. Additionally, a comprehensive set of `KEYBOARD_` prefixed constants is included for easy reference to standard keyboard keys.
 
 ---
 
-## **Usage**
+## **`Keyboard` Class**
 
-### Importing the `Keyboard` Class
+### **Constructor**
 
-To use the `Keyboard` class, import it into your project:
-
-```typescript
-import { Keyboard } from './Keyboard'
-```
-
----
-
-## **Constructor**
-
-### `constructor(selector: string)`
-Initializes a `Keyboard` instance by selecting an element with the provided CSS selector.
-
-- **Parameters**:  
-  `selector`: A CSS selector string to find the element.  
-
-- **Throws**:  
-  `DOMException` if the element is not found.
-
-**Example**:
-```typescript
-const keyboard = new Keyboard('#app')
-```
-
----
-
-## **Methods**
-
-### **Keyboard Event Handlers**
-
-#### `onKeyDown(key: string, callback: EventListener): this`
-Attaches a `keydown` event listener for a specific key.
+#### `constructor(selector: string)`
+Creates an instance of the `Keyboard` class, targeting the specified DOM element.
 
 - **Parameters**:
-  - `key`: The name of the key to listen for (e.g., `'Enter'`, `'ArrowUp'`).
-  - `callback`: The function to execute when the key is pressed.
+  - `selector`: A CSS selector string to identify the target element.
+
+- **Throws**:
+  - `DOMException` if the element is not found.
 
 **Example**:
 ```typescript
 const keyboard = new Keyboard('#input')
-keyboard.onKeyDown('Enter', () => alert('Enter key pressed!'))
+```
+
+---
+
+### **Methods**
+
+#### `onKeyDown(key: string, callback: EventListener): this`
+Adds a `keydown` event listener for a specific key.
+
+- **Parameters**:
+  - `key`: The name of the key to listen for (e.g., `'Enter'`, `'ArrowUp'`).
+  - `callback`: A function to execute when the key is pressed.
+
+**Example**:
+```typescript
+keyboard.onKeyDown('Enter', () => console.log('Enter key pressed'))
 ```
 
 ---
 
 #### `onKeyUp(key: string, callback: EventListener): this`
-Attaches a `keyup` event listener for a specific key.
+Adds a `keyup` event listener for a specific key.
 
 - **Parameters**:
   - `key`: The name of the key to listen for (e.g., `'Escape'`, `'ArrowDown'`).
-  - `callback`: The function to execute when the key is released.
+  - `callback`: A function to execute when the key is released.
 
 **Example**:
 ```typescript
-const keyboard = new Keyboard('#input')
-keyboard.onKeyUp('Escape', () => alert('Escape key released!'))
+keyboard.onKeyUp('Escape', () => console.log('Escape key released'))
 ```
 
 ---
 
 #### `onKeyPress(key: string, callback: EventListener): this`
-Attaches a `keypress` event listener for a specific key.  
-> **Note**: The `keypress` event is deprecated in modern browsers. Prefer using `onKeyDown` or `onKeyUp`.
+Adds a `keypress` event listener for a specific key.  
+> **Note**: `keypress` is deprecated. Use `onKeyDown` or `onKeyUp` instead.
 
 - **Parameters**:
-  - `key`: The name of the key to listen for (e.g., `'a'`, `'1'`).
-  - `callback`: The function to execute when the key is pressed.
+  - `key`: The name of the key to listen for.
+  - `callback`: A function to execute when the key is pressed.
 
 **Example**:
 ```typescript
-const keyboard = new Keyboard('#input')
-keyboard.onKeyPress('a', () => alert('Key "a" pressed!'))
+keyboard.onKeyPress('a', () => console.log('Key "a" pressed'))
 ```
 
 ---
 
 #### `onAnyKey(callback: EventListener): this`
-Attaches a listener for any keyboard event (`keydown`, `keyup`).
+Adds a listener for any keyboard event (`keydown` or `keyup`).
 
 - **Parameters**:
-  - `callback`: The function to execute on any keyboard event.
+  - `callback`: A function to execute when any keyboard event occurs.
 
 **Example**:
 ```typescript
-const keyboard = new Keyboard('#input')
 keyboard.onAnyKey((event) => {
-    const key = (event as KeyboardEvent).key
-    console.log(`Key ${key} was pressed or released.`)
+    console.log(`Key ${(event as KeyboardEvent).key} triggered`)
 })
 ```
+
+---
+
+## **`KEYBOARD_` Constants**
+
+The `KEYBOARD_` prefixed constants represent standard keyboard keys. These constants are helpful for avoiding magic strings in your code and ensuring consistency.
+
+---
+
+### **Navigation and Control Keys**
+
+| Constant                  | Value        |
+|---------------------------|--------------|
+| `KEYBOARD_ENTER`          | `'Enter'`    |
+| `KEYBOARD_ESCAPE`         | `'Escape'`   |
+| `KEYBOARD_SPACE`          | `' '`        |
+| `KEYBOARD_ARROW_UP`       | `'ArrowUp'`  |
+| `KEYBOARD_ARROW_DOWN`     | `'ArrowDown'`|
+| `KEYBOARD_ARROW_LEFT`     | `'ArrowLeft'`|
+| `KEYBOARD_ARROW_RIGHT`    | `'ArrowRight'`|
+| `KEYBOARD_BACKSPACE`      | `'Backspace'`|
+| `KEYBOARD_TAB`            | `'Tab'`      |
+| `KEYBOARD_SHIFT`          | `'Shift'`    |
+| `KEYBOARD_CONTROL`        | `'Control'`  |
+| `KEYBOARD_ALT`            | `'Alt'`      |
+| `KEYBOARD_META`           | `'Meta'`     |
+| `KEYBOARD_CAPS_LOCK`      | `'CapsLock'` |
+| `KEYBOARD_DELETE`         | `'Delete'`   |
+| `KEYBOARD_END`            | `'End'`      |
+| `KEYBOARD_HOME`           | `'Home'`     |
+| `KEYBOARD_PAGE_UP`        | `'PageUp'`   |
+| `KEYBOARD_PAGE_DOWN`      | `'PageDown'` |
+| `KEYBOARD_INSERT`         | `'Insert'`   |
+
+---
+
+### **Function Keys**
+
+| Constant        | Value   |
+|-----------------|---------|
+| `KEYBOARD_F1`   | `'F1'`  |
+| `KEYBOARD_F2`   | `'F2'`  |
+| `KEYBOARD_F3`   | `'F3'`  |
+| `KEYBOARD_F4`   | `'F4'`  |
+| `KEYBOARD_F5`   | `'F5'`  |
+| `KEYBOARD_F6`   | `'F6'`  |
+| `KEYBOARD_F7`   | `'F7'`  |
+| `KEYBOARD_F8`   | `'F8'`  |
+| `KEYBOARD_F9`   | `'F9'`  |
+| `KEYBOARD_F10`  | `'F10'` |
+| `KEYBOARD_F11`  | `'F11'` |
+| `KEYBOARD_F12`  | `'F12'` |
+
+---
+
+### **Alphabet Keys**
+
+| Constant      | Value |
+|---------------|-------|
+| `KEYBOARD_A`  | `'a'` |
+| `KEYBOARD_B`  | `'b'` |
+| `KEYBOARD_C`  | `'c'` |
+| ...           | ...   |
+| `KEYBOARD_Z`  | `'z'` |
+
+---
+
+### **Numeric Keys**
+
+| Constant         | Value |
+|------------------|-------|
+| `KEYBOARD_ZERO`  | `'0'` |
+| `KEYBOARD_ONE`   | `'1'` |
+| `KEYBOARD_TWO`   | `'2'` |
+| ...              | ...   |
+| `KEYBOARD_NINE`  | `'9'` |
+
+---
+
+### **Special Characters**
+
+| Constant                | Value   |
+|-------------------------|---------|
+| `KEYBOARD_SEMICOLON`    | `';'`   |
+| `KEYBOARD_EQUAL`        | `'='`   |
+| `KEYBOARD_COMMA`        | `','`   |
+| `KEYBOARD_MINUS`        | `'-'`   |
+| `KEYBOARD_PERIOD`       | `'.'`   |
+| `KEYBOARD_SLASH`        | `'/'`   |
+| `KEYBOARD_BACKQUOTE`    | `'`'`   |
+| `KEYBOARD_BRACKET_LEFT` | `'['`   |
+| `KEYBOARD_BACKSLASH`    | `'\\'`  |
+| `KEYBOARD_BRACKET_RIGHT`| `']'`   |
+| `KEYBOARD_QUOTE`        | `'"'`   |
 
 ---
 
 ## **Examples**
 
-### **Detecting Arrow Key Navigation**
-This example demonstrates how to listen for arrow key presses to navigate a menu:
+### **Listening for Arrow Keys**
 
 ```typescript
-const keyboard = new Keyboard('#menu')
+import { Keyboard, KEYBOARD_ARROW_UP, KEYBOARD_ARROW_DOWN } from './Keyboard'
+
+const keyboard = new Keyboard('#input')
 keyboard
-    .onKeyDown('ArrowUp', () => console.log('Navigating up'))
-    .onKeyDown('ArrowDown', () => console.log('Navigating down'))
-    .onKeyDown('Enter', () => console.log('Selecting item'))
+    .onKeyDown(KEYBOARD_ARROW_UP, () => console.log('Arrow Up pressed'))
+    .onKeyDown(KEYBOARD_ARROW_DOWN, () => console.log('Arrow Down pressed'))
 ```
 
 ---
 
-### **Listening for Multiple Keys**
-This example listens for `Shift` and `Ctrl` key combinations:
+### **Logging Any Key**
 
 ```typescript
-const keyboard = new Keyboard('#app')
-keyboard.onKeyDown('Shift', () => console.log('Shift pressed'))
-keyboard.onKeyDown('Control', () => console.log('Control pressed'))
-```
+import { Keyboard } from './Keyboard'
 
----
-
-### **Logging All Keyboard Events**
-This example logs every key press and release:
-
-```typescript
 const keyboard = new Keyboard('#input')
 keyboard.onAnyKey((event) => {
-    const key = (event as KeyboardEvent).key
-    console.log(`${key} was triggered`)
+    console.log(`Key ${(event as KeyboardEvent).key} triggered`)
 })
-```
-
----
-
-## **Chaining Example**
-
-The `Keyboard` class supports method chaining for clean and concise code.
-
-**Example**:
-```typescript
-const keyboard = new Keyboard('#app')
-keyboard
-    .onKeyDown('Enter', () => console.log('Enter pressed'))
-    .onKeyUp('Escape', () => console.log('Escape released'))
-    .onAnyKey((event) => console.log(`Key ${event.key} triggered`))
 ```
