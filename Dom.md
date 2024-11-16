@@ -1,7 +1,3 @@
-Here’s a detailed `DOM.md` file documenting the `Dom` utility class with examples and explanations for each method.
-
----
-
 # `Dom` Class Documentation
 
 The `Dom` class is a utility for common DOM manipulations, enabling cleaner and more concise interactions with HTML elements. It provides a wide array of methods for event handling, element manipulation, and styling, while supporting method chaining for improved developer experience.
@@ -335,9 +331,3 @@ This chain of methods will:
 3. Add the `greeting` CSS class.
 4. Append a new `<p>` element.
 5. Set the inner HTML of the appended `<p>` to emphasize text.
-
----
-
-## **Conclusion**
-
-The `Dom` class is a powerful tool for simplifying DOM manipulations. Its extensive method set and chaining capabilities make it suitable for building dynamic, interactive web applications with ease.
