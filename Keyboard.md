@@ -191,4 +191,4 @@ We welcome contributions! See the [CONTRIBUTING.md](https://github.com/rustaroot
 
 ## License
 
-This project is licensed under the AGPL-3.0 License. See the [LICENSE](https://raw.githubusercontent.com/rustaroots/rustafari/refs/heads/main/LICENSE) file for details.
+This project is licensed under the AGPL-3.0 License. See the [LICENSE](https://github.com/rustaroots/rustafari/blob/main/LICENSE) file for details.
