@@ -191,4 +191,4 @@ We welcome contributions! See the [CONTRIBUTING.md](./CONTRIBUTING.md) file for 
 
 ## License
 
-This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
+This project is licensed under the AGPL-3.0 License. See the [LICENSE](https://raw.githubusercontent.com/rustaroots/rustafari/refs/heads/main/LICENSE) file for details.
