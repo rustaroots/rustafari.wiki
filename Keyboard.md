@@ -185,7 +185,7 @@ keyboard.onKeyUp(keyboard.SPACE, () => {
 
 ## Contribution
 
-We welcome contributions! See the [CONTRIBUTING.md](./CONTRIBUTING.md) file for guidelines.
+We welcome contributions! See the [CONTRIBUTING.md](https://github.com/rustaroots/rustafari/blob/main/CONTRIBUTING.md) file for guidelines.
 
 ---
 
