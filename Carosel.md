@@ -225,9 +225,3 @@ This implementation is provided under the AGPL-3.0 License.
 ## Author
 
 Developed as part of the **Rustafari** ecosystem for lightweight, modular, and reusable components.
-
---- 
-
-### Feedback and Contributions
-
-If you find issues or have suggestions for improvement, feel free to share them! 😊
