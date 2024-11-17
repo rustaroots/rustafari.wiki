@@ -1,205 +1,194 @@
-# `Keyboard` Class and Constants Documentation
+# `Keyboard` Class
 
-The `Keyboard` class extends the `Dom` class, adding utility methods for handling keyboard events. It provides an intuitive way to listen for key presses, releases, and more. Additionally, a comprehensive set of `KEYBOARD_` prefixed constants is included for easy reference to standard keyboard keys.
+The `Keyboard` class extends the `Dom` class and provides an interface for handling keyboard events on a specified DOM element. It includes predefined constants for common keyboard keys and methods for attaching keyboard event listeners.
 
 ---
 
-## **`Keyboard` Class**
+## Features
 
-### **Constructor**
+- **Predefined Key Constants**: Easy-to-use constants for keyboard keys like `Enter`, `ArrowUp`, `a`, etc.
+- **Event Listeners**: Attach event listeners for `keydown`, `keyup`, and `keypress` events.
+- **Chaining Support**: All methods return the current instance for method chaining.
+- **Global Key Handling**: Listen for any key press or release.
 
-#### `constructor(selector: string)`
-Creates an instance of the `Keyboard` class, targeting the specified DOM element.
+---
 
-- **Parameters**:
-  - `selector`: A CSS selector string to identify the target element.
+## Table of Contents
 
-- **Throws**:
-  - `DOMException` if the element is not found.
+1. [Installation](#installation)
+2. [Usage](#usage)
+3. [Key Constants](#key-constants)
+4. [Methods](#methods)
+5. [Examples](#examples)
 
-**Example**:
-```typescript
-const keyboard = new Keyboard('#input')
+---
+
+## Installation
+
+The `Keyboard` class is part of a larger library that can be installed via npm or imported directly.
+
+```bash
+npm install rustfaroots
+```
+
+Or include it directly in your project:
+
+```javascript
+import { Keyboard } from './Keyboard';
 ```
 
 ---
 
-### **Methods**
+## Usage
 
-#### `onKeyDown(key: string, callback: EventListener): this`
-Adds a `keydown` event listener for a specific key.
+To use the `Keyboard` class, instantiate it with a selector for the DOM element you want to attach events to:
+
+```javascript
+const keyboard = new Keyboard('#myElement');
+```
+
+---
+
+## Key Constants
+
+The `Keyboard` class provides predefined constants for commonly used keys. Here is a list of available constants:
+
+### Common Keys
+
+- **Enter**: `keyboard.ENTER`
+- **Escape**: `keyboard.ESCAPE`
+- **Space**: `keyboard.SPACE`
+- **Arrow Keys**:
+  - `keyboard.ARROW_UP`
+  - `keyboard.ARROW_DOWN`
+  - `keyboard.ARROW_LEFT`
+  - `keyboard.ARROW_RIGHT`
+- **Backspace**: `keyboard.BACKSPACE`
+- **Tab**: `keyboard.TAB`
+- **Shift**: `keyboard.SHIFT`
+- **Control**: `keyboard.CONTROL`
+- **Alt**: `keyboard.ALT`
+- **Meta (Command)**: `keyboard.META`
+
+### Function Keys
+
+- `keyboard.F1` through `keyboard.F24`
+
+### Alphabets
+
+- `keyboard.A` through `keyboard.Z`
+
+### Numbers
+
+- `keyboard.ZERO` through `keyboard.NINE`
+
+### Symbols
+
+- **Semicolon**: `keyboard.SEMICOLON`
+- **Equal**: `keyboard.EQUAL`
+- **Comma**: `keyboard.COMMA`
+- **Minus**: `keyboard.MINUS`
+- **Period**: `keyboard.PERIOD`
+- **Slash**: `keyboard.SLASH`
+- **Backquote**: `keyboard.BACKQUOTE`
+- **Bracket Left**: `keyboard.BRACKET_LEFT`
+- **Backslash**: `keyboard.BACKSLASH`
+- **Bracket Right**: `keyboard.BRACKET_RIGHT`
+- **Quote**: `keyboard.QUOTE`
+
+---
+
+## Methods
+
+### `onKeyDown(key: string, callback: EventListener): this`
+
+Attaches a `keydown` event listener to the element.
 
 - **Parameters**:
-  - `key`: The name of the key to listen for (e.g., `'Enter'`, `'ArrowUp'`).
+  - `key`: The key to listen for (e.g., `keyboard.ENTER`, `keyboard.ARROW_UP`).
   - `callback`: A function to execute when the key is pressed.
-
-**Example**:
-```typescript
-keyboard.onKeyDown('Enter', () => console.log('Enter key pressed'))
-```
+- **Returns**: The current instance for chaining.
 
 ---
 
-#### `onKeyUp(key: string, callback: EventListener): this`
-Adds a `keyup` event listener for a specific key.
+### `onKeyUp(key: string, callback: EventListener): this`
+
+Attaches a `keyup` event listener to the element.
 
 - **Parameters**:
-  - `key`: The name of the key to listen for (e.g., `'Escape'`, `'ArrowDown'`).
+  - `key`: The key to listen for.
   - `callback`: A function to execute when the key is released.
-
-**Example**:
-```typescript
-keyboard.onKeyUp('Escape', () => console.log('Escape key released'))
-```
+- **Returns**: The current instance for chaining.
 
 ---
 
-#### `onKeyPress(key: string, callback: EventListener): this`
-Adds a `keypress` event listener for a specific key.  
-> **Note**: `keypress` is deprecated. Use `onKeyDown` or `onKeyUp` instead.
+### `onKeyPress(key: string, callback: EventListener): this`
+
+Attaches a `keypress` event listener to the element. *(Note: `keypress` is deprecated.)*
 
 - **Parameters**:
-  - `key`: The name of the key to listen for.
+  - `key`: The key to listen for.
   - `callback`: A function to execute when the key is pressed.
-
-**Example**:
-```typescript
-keyboard.onKeyPress('a', () => console.log('Key "a" pressed'))
-```
+- **Returns**: The current instance for chaining.
 
 ---
 
-#### `onAnyKey(callback: EventListener): this`
-Adds a listener for any keyboard event (`keydown` or `keyup`).
+### `onAnyKey(callback: EventListener): this`
+
+Attaches a listener for any keyboard event (`keydown` or `keyup`).
 
 - **Parameters**:
-  - `callback`: A function to execute when any keyboard event occurs.
-
-**Example**:
-```typescript
-keyboard.onAnyKey((event) => {
-    console.log(`Key ${(event as KeyboardEvent).key} triggered`)
-})
-```
+  - `callback`: A function to execute on any keyboard event.
+- **Returns**: The current instance for chaining.
 
 ---
 
-## **`KEYBOARD_` Constants**
+## Examples
 
-The `KEYBOARD_` prefixed constants represent standard keyboard keys. These constants are helpful for avoiding magic strings in your code and ensuring consistency.
+### 1. Listening for Specific Keys
 
----
+```javascript
+const keyboard = new Keyboard('#inputField');
 
-### **Navigation and Control Keys**
-
-| Constant                  | Value        |
-|---------------------------|--------------|
-| `KEYBOARD_ENTER`          | `'Enter'`    |
-| `KEYBOARD_ESCAPE`         | `'Escape'`   |
-| `KEYBOARD_SPACE`          | `' '`        |
-| `KEYBOARD_ARROW_UP`       | `'ArrowUp'`  |
-| `KEYBOARD_ARROW_DOWN`     | `'ArrowDown'`|
-| `KEYBOARD_ARROW_LEFT`     | `'ArrowLeft'`|
-| `KEYBOARD_ARROW_RIGHT`    | `'ArrowRight'`|
-| `KEYBOARD_BACKSPACE`      | `'Backspace'`|
-| `KEYBOARD_TAB`            | `'Tab'`      |
-| `KEYBOARD_SHIFT`          | `'Shift'`    |
-| `KEYBOARD_CONTROL`        | `'Control'`  |
-| `KEYBOARD_ALT`            | `'Alt'`      |
-| `KEYBOARD_META`           | `'Meta'`     |
-| `KEYBOARD_CAPS_LOCK`      | `'CapsLock'` |
-| `KEYBOARD_DELETE`         | `'Delete'`   |
-| `KEYBOARD_END`            | `'End'`      |
-| `KEYBOARD_HOME`           | `'Home'`     |
-| `KEYBOARD_PAGE_UP`        | `'PageUp'`   |
-| `KEYBOARD_PAGE_DOWN`      | `'PageDown'` |
-| `KEYBOARD_INSERT`         | `'Insert'`   |
-
----
-
-### **Function Keys**
-
-| Constant        | Value   |
-|-----------------|---------|
-| `KEYBOARD_F1`   | `'F1'`  |
-| `KEYBOARD_F2`   | `'F2'`  |
-| `KEYBOARD_F3`   | `'F3'`  |
-| `KEYBOARD_F4`   | `'F4'`  |
-| `KEYBOARD_F5`   | `'F5'`  |
-| `KEYBOARD_F6`   | `'F6'`  |
-| `KEYBOARD_F7`   | `'F7'`  |
-| `KEYBOARD_F8`   | `'F8'`  |
-| `KEYBOARD_F9`   | `'F9'`  |
-| `KEYBOARD_F10`  | `'F10'` |
-| `KEYBOARD_F11`  | `'F11'` |
-| `KEYBOARD_F12`  | `'F12'` |
-
----
-
-### **Alphabet Keys**
-
-| Constant      | Value |
-|---------------|-------|
-| `KEYBOARD_A`  | `'a'` |
-| `KEYBOARD_B`  | `'b'` |
-| `KEYBOARD_C`  | `'c'` |
-| ...           | ...   |
-| `KEYBOARD_Z`  | `'z'` |
-
----
-
-### **Numeric Keys**
-
-| Constant         | Value |
-|------------------|-------|
-| `KEYBOARD_ZERO`  | `'0'` |
-| `KEYBOARD_ONE`   | `'1'` |
-| `KEYBOARD_TWO`   | `'2'` |
-| ...              | ...   |
-| `KEYBOARD_NINE`  | `'9'` |
-
----
-
-### **Special Characters**
-
-| Constant                | Value   |
-|-------------------------|---------|
-| `KEYBOARD_SEMICOLON`    | `';'`   |
-| `KEYBOARD_EQUAL`        | `'='`   |
-| `KEYBOARD_COMMA`        | `','`   |
-| `KEYBOARD_MINUS`        | `'-'`   |
-| `KEYBOARD_PERIOD`       | `'.'`   |
-| `KEYBOARD_SLASH`        | `'/'`   |
-| `KEYBOARD_BACKQUOTE`    | `'`'`   |
-| `KEYBOARD_BRACKET_LEFT` | `'['`   |
-| `KEYBOARD_BACKSLASH`    | `'\\'`  |
-| `KEYBOARD_BRACKET_RIGHT`| `']'`   |
-| `KEYBOARD_QUOTE`        | `'"'`   |
-
----
-
-## **Examples**
-
-### **Listening for Arrow Keys**
-
-```typescript
-import { Keyboard, KEYBOARD_ARROW_UP, KEYBOARD_ARROW_DOWN } from './Keyboard'
-
-const keyboard = new Keyboard('#input')
 keyboard
-    .onKeyDown(KEYBOARD_ARROW_UP, () => console.log('Arrow Up pressed'))
-    .onKeyDown(KEYBOARD_ARROW_DOWN, () => console.log('Arrow Down pressed'))
+  .onKeyDown(keyboard.ENTER, () => {
+    console.log('Enter key pressed');
+  })
+  .onKeyUp(keyboard.ESCAPE, () => {
+    console.log('Escape key released');
+  });
 ```
+
+### 2. Listening for Any Key Press or Release
+
+```javascript
+const keyboard = new Keyboard('#inputField');
+
+keyboard.onAnyKey((event) => {
+  console.log(`Key event: ${event.type}, Key: ${event.key}`);
+});
+```
+
+### 3. Using Key Constants
+
+```javascript
+const keyboard = new Keyboard('#inputField');
+
+keyboard.onKeyDown(keyboard.ARROW_UP, () => {
+  console.log('ArrowUp key pressed');
+});
+
+keyboard.onKeyUp(keyboard.SPACE, () => {
+  console.log('Space key released');
+});
+```
+
+## Contribution
+
+We welcome contributions! See the [CONTRIBUTING.md](./CONTRIBUTING.md) file for guidelines.
 
 ---
 
-### **Logging Any Key**
+## License
 
-```typescript
-import { Keyboard } from './Keyboard'
-
-const keyboard = new Keyboard('#input')
-keyboard.onAnyKey((event) => {
-    console.log(`Key ${(event as KeyboardEvent).key} triggered`)
-})
-```
+This project is licensed under the MIT License. See the [LICENSE](./LICENSE) file for details.
