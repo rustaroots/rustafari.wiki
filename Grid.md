@@ -258,7 +258,3 @@ styledGrid.setStyle("padding", "10px");
 
 4. **Fluent API:**
    - Chainable methods for concise and readable code.
-
----
-
-Let me know if you'd like additional features or further refinements!
