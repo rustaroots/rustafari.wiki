@@ -1,182 +1,264 @@
-### `Grid` Class Documentation
+# **`Grid` Class Documentation**
 
-The `Grid` class is a TypeScript utility for dynamically creating and managing responsive CSS grids. This class simplifies grid generation, styling, and item management, making it ideal for building structured layouts.
-
----
-
-### Features
-
-1. **Dynamic Grid Generation**: Create a grid with customizable columns and spacing.
-2. **Responsive Breakpoints**: Adjust the number of columns based on screen size.
-3. **Dynamic Item Addition**: Add content to the grid programmatically.
-4. **Fluent API**: Chainable methods for cleaner code.
+The `Grid` class is a utility for creating and managing responsive CSS grids. It provides an object-oriented interface to define grid layouts, add items, and apply dynamic styles.
 
 ---
 
-### Constructor
+## **Constructor**
 
-#### `constructor(selector: string)`
+### `constructor(selector: string)`
 
-Initializes the `Grid` class by selecting a container element.
+Initializes the grid on a specified container element.
 
-- **Parameters**:
-  - `selector`: A string representing a CSS selector for the grid container.
-- **Throws**: If the container element is not found, an error is thrown.
+- **Parameters:**
+  - `selector` *(string)*: A CSS selector to identify the grid container.
 
-**Example**:
+- **Throws:**
+  - `Error` if the container element is not found.
+
+- **Example:**
+  ```typescript
+  const grid = new Grid("#my-grid");
+  ```
+
+---
+
+## **Methods**
+
+### 1. `generateGrid`
+
+Configures the grid layout with specified options.
 
 ```typescript
-const grid = new Grid('#grid-container');
+generateGrid(options: {
+    columns: number;
+    gap?: string;
+    breakpoints?: { [key: string]: number };
+}): this
 ```
+
+- **Parameters:**
+  - `options` *(object)*: Configuration options for the grid.
+    - `columns` *(number)*: Number of columns in the grid.
+    - `gap` *(string, optional)*: Gap between grid items. Default is `"1rem"`.
+    - `breakpoints` *(object, optional)*: Responsive settings where keys are media query breakpoints and values are column counts.
+
+- **Returns:**
+  - The current instance of the `Grid` class for method chaining.
+
+- **Example:**
+  ```typescript
+  grid.generateGrid({
+      columns: 3,
+      gap: "20px",
+      breakpoints: {
+          "768px": 2,
+          "480px": 1,
+      },
+  });
+  ```
 
 ---
 
-### Methods
+### 2. `addItem`
 
-#### `generateGrid(options: { columns: number; gap?: string; breakpoints?: { [key: string]: number }; }): this`
-
-Generates a CSS grid inside the container element with optional responsive breakpoints.
-
-- **Parameters**:
-  - `options`: An object containing:
-    - `columns`: (required) Number of columns for the grid.
-    - `gap`: (optional) Spacing between grid items. Default is `'1rem'`.
-    - `breakpoints`: (optional) An object specifying the number of columns at different screen widths. Keys are breakpoint widths (e.g., `"768px"`) and values are the number of columns.
-- **Returns**: The instance of the `Grid` class (for chaining).
-
-**Example**:
+Adds an item to the grid.
 
 ```typescript
-grid.generateGrid({
-  columns: 4,
-  gap: '1rem',
-  breakpoints: {
-    '1200px': 3,
-    '768px': 2,
-    '480px': 1,
-  },
-});
+addItem(content: string | HTMLElement, className: string = "grid-item"): this
 ```
+
+- **Parameters:**
+  - `content` *(string | HTMLElement)*: The content of the grid item. Can be HTML as a string or an existing DOM element.
+  - `className` *(string, optional)*: Class name for the grid item. Default is `"grid-item"`.
+
+- **Returns:**
+  - The current instance of the `Grid` class for method chaining.
+
+- **Example:**
+  ```typescript
+  grid.addItem("<p>Grid Item 1</p>");
+  grid.addItem(document.createElement("div"), "custom-class");
+  ```
 
 ---
 
-#### `addItem(content: string | HTMLElement): this`
+### 3. `clearItems`
 
-Adds an item to the grid container.
-
-- **Parameters**:
-  - `content`: The content to be added, either as a string (inner HTML) or as an `HTMLElement`.
-- **Returns**: The instance of the `Grid` class (for chaining).
-
-**Example**:
+Removes all grid items from the container.
 
 ```typescript
-grid.addItem('Grid Item 1');
-grid.addItem(document.createElement('button'));
+clearItems(): this
 ```
+
+- **Returns:**
+  - The current instance of the `Grid` class for method chaining.
+
+- **Example:**
+  ```typescript
+  grid.clearItems();
+  ```
 
 ---
 
-### Example Usage
+### 4. `setStyle`
+
+Sets a specific style on the grid container.
 
 ```typescript
-// Create a Grid instance
-const grid = new Grid('#grid-container');
-
-// Generate a responsive grid with 4 columns
-grid.generateGrid({
-  columns: 4,
-  gap: '1rem',
-  breakpoints: {
-    '1200px': 3, // 3 columns for screens <= 1200px
-    '768px': 2,  // 2 columns for screens <= 768px
-    '480px': 1,  // 1 column for screens <= 480px
-  },
-});
-
-// Add items to the grid
-grid.addItem('Item 1');
-grid.addItem('Item 2');
-grid.addItem('Item 3');
-grid.addItem('Item 4');
+setStyle(property: string, value: string): this
 ```
+
+- **Parameters:**
+  - `property` *(string)*: The name of the CSS property to set.
+  - `value` *(string)*: The value for the specified CSS property.
+
+- **Returns:**
+  - The current instance of the `Grid` class for method chaining.
+
+- **Example:**
+  ```typescript
+  grid.setStyle("background-color", "lightblue");
+  ```
 
 ---
 
-### HTML Template
+### 5. `setColumns`
 
-Ensure the container element exists in your HTML file:
-
-```html
-<div id="grid-container" class="grid-container"></div>
-```
-
----
-
-### Generated CSS Example
-
-For a grid with 4 columns and responsive breakpoints, the following CSS will be dynamically generated:
-
-```css
-.grid-container {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-}
-
-@media (max-width: 1200px) {
-  .grid-container {
-    grid-template-columns: repeat(3, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .grid-container {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .grid-container {
-    grid-template-columns: repeat(1, 1fr);
-  }
-}
-```
-
----
-
-### Fluent API Example
-
-The chainable methods make the API usage cleaner:
+Dynamically updates the number of columns in the grid.
 
 ```typescript
-const grid = new Grid('#grid-container')
-  .generateGrid({
+setColumns(columns: number): this
+```
+
+- **Parameters:**
+  - `columns` *(number)*: The number of columns to set.
+
+- **Returns:**
+  - The current instance of the `Grid` class for method chaining.
+
+- **Example:**
+  ```typescript
+  grid.setColumns(4);
+  ```
+
+---
+
+### 6. `setGap`
+
+Sets the gap between grid items.
+
+```typescript
+setGap(gap: string): this
+```
+
+- **Parameters:**
+  - `gap` *(string)*: The gap value to set (e.g., `"10px"`, `"1rem"`).
+
+- **Returns:**
+  - The current instance of the `Grid` class for method chaining.
+
+- **Example:**
+  ```typescript
+  grid.setGap("15px");
+  ```
+
+---
+
+### **Private Methods**
+
+#### 1. `ensureUniqueClass`
+
+Ensures the container has a unique class for applying styles. If the container does not already have a class, a unique class name is generated and applied.
+
+```typescript
+private ensureUniqueClass(): string
+```
+
+- **Returns:**
+  - The unique class name as a string.
+
+---
+
+## **Usage Examples**
+
+### **Basic Grid Setup**
+
+```typescript
+const grid = new Grid("#grid-container");
+grid.generateGrid({ columns: 4, gap: "10px" });
+grid.addItem("<p>Item 1</p>");
+grid.addItem("<p>Item 2</p>");
+grid.addItem("<p>Item 3</p>");
+```
+
+---
+
+### **Responsive Grid**
+
+```typescript
+const responsiveGrid = new Grid("#responsive-grid");
+responsiveGrid.generateGrid({
     columns: 3,
-    gap: '10px',
+    gap: "20px",
     breakpoints: {
-      '1024px': 2,
-      '600px': 1,
+        "1024px": 2, // 2 columns for screens <= 1024px
+        "768px": 1,  // 1 column for screens <= 768px
     },
-  })
-  .addItem('Item 1')
-  .addItem('Item 2')
-  .addItem('Item 3');
+});
+responsiveGrid.addItem("<p>Responsive Item 1</p>");
+responsiveGrid.addItem("<p>Responsive Item 2</p>");
 ```
 
 ---
 
-### Browser Support
+### **Dynamic Updates**
 
-- **Modern Browsers**: Fully supported.
-- **Older Browsers**: Ensure support for CSS Grid and Media Queries.
+```typescript
+const dynamicGrid = new Grid("#dynamic-grid");
+dynamicGrid.generateGrid({ columns: 4, gap: "10px" });
+
+// Add new items dynamically
+dynamicGrid.addItem("<p>Dynamic Item 1</p>");
+dynamicGrid.addItem("<p>Dynamic Item 2</p>");
+
+// Update grid columns
+dynamicGrid.setColumns(2);
+
+// Change gap between items
+dynamicGrid.setGap("20px");
+
+// Clear all items
+dynamicGrid.clearItems();
+```
 
 ---
 
-### Use Cases
+### **Custom Styles**
 
-1. **Photo Galleries**: Display images in a responsive grid.
-2. **Dashboard Layouts**: Create flexible and dynamic admin interfaces.
-3. **Product Listings**: Build e-commerce product grids.
+```typescript
+const styledGrid = new Grid("#styled-grid");
+styledGrid.generateGrid({ columns: 3 });
+styledGrid.setStyle("border", "1px solid black");
+styledGrid.setStyle("padding", "10px");
+```
 
-With this `Grid` class, you can efficiently build responsive layouts while maintaining clean and modular code.
+---
+
+## **Key Features**
+
+1. **Responsive Design:**
+   - Easily configure breakpoints for dynamic grid layouts.
+
+2. **Dynamic Content:**
+   - Add, update, or clear items programmatically.
+
+3. **Custom Styling:**
+   - Apply custom styles directly to the grid container.
+
+4. **Fluent API:**
+   - Chainable methods for concise and readable code.
+
+---
+
+Let me know if you'd like additional features or further refinements!
