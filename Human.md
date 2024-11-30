@@ -1,241 +1,266 @@
-# Human Class Documentation
+# **`Human` Class**
 
-The `Human` class extends the `Web` class, offering advanced event detection to analyze user behavior, including typing speed, scrolling patterns, and user interactions with elements. It is designed to identify potential user intentions, such as hesitation, urgency, or disengagement, enabling the creation of adaptive and responsive web interfaces.
+The `Human` class extends the `Web` class to provide advanced user interaction tracking and behavior detection. It allows developers to detect specific user behaviors like slow typing, prolonged hovering, idle time, rapid clicks, and more.
+
+## **Constructor**
+
+### `constructor(selector: string)`
+Creates an instance of the `Human` class for a specified DOM element.
+
+- **Parameters:**
+  - `selector` *(string)*: The CSS selector to find the target element.
+
+- **Example:**
+  ```typescript
+  const human = new Human("#inputField");
+  ```
 
 ---
 
-## Features
+## **Methods**
 
-- Detects user behaviors such as slow typing, rapid clicks, and prolonged hovering.
-- Identifies patterns like fast scrolling, frequent page returns, and idle states.
-- Monitors advanced interactions, such as circular mouse movements and repeated form submissions.
-- Provides customizable thresholds and delays for all detection methods.
+### 1. `onSlowTyping`
 
----
-
-## Installation
-
-To use the `Human` class, import it into your project:
+Detects slow typing in an input field, which might indicate hesitation or uncertainty.
 
 ```typescript
-import { Human } from './Human'
+onSlowTyping(callback: EventListener, delay: number = 1000): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when slow typing is detected.
+  - `delay` *(number, optional)*: Time in milliseconds between key presses to consider as slow typing. Default is `1000`.
+
+- **Example:**
+  ```typescript
+  const inputField = new Human("#inputField");
+  inputField.onSlowTyping(() => console.log("User is typing slowly"), 1500);
+  ```
 
 ---
 
-## Usage
+### 2. `onProlongedHover`
 
-### Basic Example
-
-Create an instance of the `Human` class by selecting a DOM element via a CSS selector:
+Detects when a user hovers over an element for an extended period.
 
 ```typescript
-const inputField = new Human('#inputField')
-inputField.onSlowTyping(() => console.log('User is typing slowly'), 1500)
+onProlongedHover(callback: EventListener, duration: number = 2000): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when prolonged hovering is detected.
+  - `duration` *(number, optional)*: Time in milliseconds to consider a hover as prolonged. Default is `2000`.
+
+- **Example:**
+  ```typescript
+  const element = new Human("#hoverElement");
+  element.onProlongedHover(() => console.log("User is hovering over the element"), 3000);
+  ```
 
 ---
 
-## API Documentation
+### 3. `onIdle`
 
-### **Constructor**
+Detects when a user becomes idle due to inactivity.
 
-#### `constructor(selector: string)`
-Initializes a `Human` instance for the specified DOM element.
-
-- **Parameters**:
-  - `selector`: A CSS selector string to identify the target DOM element.
-
-- **Throws**:
-  - `DOMException` if the element is not found.
-
-**Example**:
 ```typescript
-const element = new Human('#myElement')
+onIdle(callback: EventListener, idleTime: number = 5000): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when the user becomes idle.
+  - `idleTime` *(number, optional)*: Time in milliseconds of inactivity to consider the user as idle. Default is `5000`.
+
+- **Example:**
+  ```typescript
+  const activity = new Human("#page");
+  activity.onIdle(() => console.log("User is idle"), 6000);
+  ```
 
 ---
 
-### **Methods**
+### 4. `onRapidClicks`
 
-#### `onSlowTyping(callback: EventListener, delay: number = 1000): this`
-Detects slow typing in an input field.
+Detects rapid, repetitive clicks within a specified time frame.
 
-- **Parameters**:
-  - `callback`: Function to execute when slow typing is detected.
-  - `delay`: Time in milliseconds between key presses to detect slow typing (default is `1000ms`).
-
-**Example**:
 ```typescript
-const inputField = new Human('#inputField')
-inputField.onSlowTyping(() => console.log('User is typing slowly'), 1500)
+onRapidClicks(callback: EventListener, clickThreshold: number = 3, interval: number = 500): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when rapid clicks are detected.
+  - `clickThreshold` *(number, optional)*: Number of clicks to detect rapid behavior. Default is `3`.
+  - `interval` *(number, optional)*: Time frame in milliseconds to track clicks. Default is `500`.
+
+- **Example:**
+  ```typescript
+  const button = new Human("#button");
+  button.onRapidClicks(() => console.log("Rapid clicks detected"), 3, 1000);
+  ```
 
 ---
 
-#### `onProlongedHover(callback: EventListener, duration: number = 2000): this`
-Detects prolonged hovering over an element.
+### 5. `onUserReturn`
 
-- **Parameters**:
-  - `callback`: Function to execute when prolonged hovering is detected.
-  - `duration`: Time in milliseconds to consider a hover as prolonged (default is `2000ms`).
-
-**Example**:
-```typescript
-const element = new Human('#hoverElement')
-element.onProlongedHover(() => console.log('User is hovering over element'), 3000)
-```
-
----
-
-#### `onIdle(callback: EventListener, idleTime: number = 5000): this`
-Detects when a user is inactive for a specified duration.
-
-- **Parameters**:
-  - `callback`: Function to execute when the user becomes idle.
-  - `idleTime`: Time in milliseconds of inactivity to consider the user as idle (default is `5000ms`).
-
-**Example**:
-```typescript
-const userActivity = new Human('#activityElement')
-userActivity.onIdle(() => console.log('User is idle'), 6000)
-```
-
----
-
-#### `onRapidClicks(callback: EventListener, clickThreshold: number = 3, interval: number = 500): this`
-Detects rapid, repetitive clicks.
-
-- **Parameters**:
-  - `callback`: Function to execute when rapid clicks are detected.
-  - `clickThreshold`: Number of clicks within the interval to trigger detection (default is `3`).
-  - `interval`: Time in milliseconds to track the click sequence (default is `500ms`).
-
-**Example**:
-```typescript
-const button = new Human('#button')
-button.onRapidClicks(() => console.log('User clicked rapidly'), 3, 500)
-```
-
----
-
-#### `onUserReturn(callback: EventListener): this`
 Detects when a user returns to the page after leaving.
 
-- **Parameters**:
-  - `callback`: Function to execute when the user returns to the page.
-
-**Example**:
 ```typescript
-const page = new Human('#pageElement')
-page.onUserReturn(() => console.log('User returned to the page'))
+onUserReturn(callback: EventListener): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when the user returns to the page.
+
+- **Example:**
+  ```typescript
+  const page = new Human("#content");
+  page.onUserReturn(() => console.log("User returned to the page"));
+  ```
 
 ---
 
-#### `onFastScroll(callback: EventListener, speedThreshold: number = 1000): this`
-Detects rapid scrolling.
+### 6. `onFastScroll`
 
-- **Parameters**:
-  - `callback`: Function to execute when fast scrolling is detected.
-  - `speedThreshold`: Minimum scroll speed in pixels per second to trigger detection (default is `1000`).
+Detects rapid scrolling, potentially indicating user impatience.
 
-**Example**:
 ```typescript
-const scrollTracker = new Human('#scrollElement')
-scrollTracker.onFastScroll(() => console.log('User is scrolling quickly'), 1200)
+onFastScroll(callback: EventListener, speedThreshold: number = 1000): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when fast scrolling is detected.
+  - `speedThreshold` *(number, optional)*: Minimum scroll speed in pixels per second to trigger detection. Default is `1000`.
+
+- **Example:**
+  ```typescript
+  const page = new Human("#page");
+  page.onFastScroll(() => console.log("Fast scrolling detected"), 1200);
+  ```
 
 ---
 
-#### `onRepeatedSubmissions(callback: EventListener, threshold: number = 2, interval: number = 1000): this`
-Detects repeated form submissions.
+### 7. `onRepeatedSubmissions`
 
-- **Parameters**:
-  - `callback`: Function to execute when repeated submissions are detected.
-  - `threshold`: Number of submissions within the interval to trigger detection (default is `2`).
-  - `interval`: Time frame in milliseconds to track submissions (default is `1000ms`).
+Detects repeated form submissions within a short time frame, suggesting impatience.
 
-**Example**:
 ```typescript
-const form = new Human('#form')
-form.onRepeatedSubmissions(() => console.log('Form submitted multiple times'), 2, 1500)
+onRepeatedSubmissions(callback: EventListener, threshold: number = 2, interval: number = 1000): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when repeated submissions are detected.
+  - `threshold` *(number, optional)*: Number of submissions to detect impatience. Default is `2`.
+  - `interval` *(number, optional)*: Time frame in milliseconds to track submissions. Default is `1000`.
+
+- **Example:**
+  ```typescript
+  const form = new Human("#form");
+  form.onRepeatedSubmissions(() => console.log("Multiple form submissions detected"), 2, 1500);
+  ```
 
 ---
 
-#### `onFormFieldHesitation(callback: EventListener, idleThreshold: number = 2000): this`
-Detects hesitation while filling out form fields.
+### 8. `onFormFieldHesitation`
 
-- **Parameters**:
-  - `callback`: Function to execute when hesitation is detected.
-  - `idleThreshold`: Time in milliseconds to consider as hesitation (default is `2000ms`).
+Detects hesitation while filling out form fields by tracking idle time between focus and input.
 
-**Example**:
 ```typescript
-const formField = new Human('#formField')
-formField.onFormFieldHesitation(() => console.log('User hesitated in filling out the form'), 2000)
+onFormFieldHesitation(callback: EventListener, idleThreshold: number = 2000): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when hesitation is detected.
+  - `idleThreshold` *(number, optional)*: Time in milliseconds to consider hesitation. Default is `2000`.
+
+- **Example:**
+  ```typescript
+  const field = new Human("#field");
+  field.onFormFieldHesitation(() => console.log("User hesitated in filling out the field"), 2000);
+  ```
 
 ---
 
-#### `onIdleMouseLoop(callback: EventListener, radius: number = 50, threshold: number = 5): this`
+### 9. `onIdleMouseLoop`
+
 Detects if the user is moving their mouse in a circular motion.
 
-- **Parameters**:
-  - `callback`: Function to execute when idle mouse looping is detected.
-  - `radius`: Radius to consider for circular motion (default is `50px`).
-  - `threshold`: Number of movements within the radius to trigger detection (default is `5`).
-
-**Example**:
 ```typescript
-const mouseTracker = new Human('#element')
-mouseTracker.onIdleMouseLoop(() => console.log('User is idly looping the mouse'), 50, 5)
+onIdleMouseLoop(callback: EventListener, radius: number = 50, threshold: number = 5): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when idle mouse looping is detected.
+  - `radius` *(number, optional)*: Radius in pixels to consider circular motion. Default is `50`.
+  - `threshold` *(number, optional)*: Number of movements within the radius to detect looping. Default is `5`.
+
+- **Example:**
+  ```typescript
+  const tracker = new Human("#tracker");
+  tracker.onIdleMouseLoop(() => console.log("User is idly looping the mouse"), 50, 5);
+  ```
 
 ---
 
-#### `onFrequentReturns(callback: EventListener, returnThreshold: number = 3): this`
+### 10. `onFrequentReturns`
+
 Detects multiple user returns to the page, indicating frequent distractions.
 
-- **Parameters**:
-  - `callback`: Function to execute when multiple returns are detected.
-  - `returnThreshold`: Number of returns to trigger detection (default is `3`).
-
-**Example**:
 ```typescript
-const userReturnTracker = new Human('#element')
-userReturnTracker.onFrequentReturns(() => console.log('User returned multiple times'), 3)
+onFrequentReturns(callback: EventListener, returnThreshold: number = 3): this
 ```
+
+- **Parameters:**
+  - `callback` *(EventListener)*: Function to execute when frequent returns are detected.
+  - `returnThreshold` *(number, optional)*: Number of returns to trigger detection. Default is `3`.
+
+- **Example:**
+  ```typescript
+  const returnTracker = new Human("#page");
+  returnTracker.onFrequentReturns(() => console.log("Frequent returns detected"), 3);
+  ```
 
 ---
 
-## Examples
+## **Helper Methods**
 
-### Detect Slow Typing
+### 1. `createEvent`
 
-```typescript
-const inputField = new Human('#inputField')
-inputField.onSlowTyping(() => console.log('User is typing slowly'), 2000)
-```
-
-### Detect Prolonged Hovering
+Creates a custom event for specific detections.
 
 ```typescript
-const hoverElement = new Human('#hoverElement')
-hoverElement.onProlongedHover(() => console.log('User is hovering'), 3000)
+private createEvent(eventName: string, detail?: any): Event
 ```
 
-### Detect Rapid Clicks
+- **Parameters:**
+  - `eventName` *(string)*: The name of the event.
+  - `detail` *(any, optional)*: Additional data to include in the event.
+
+---
+
+### 2. `debounce`
+
+Debounces repetitive function calls to optimize performance.
 
 ```typescript
-const button = new Human('#button')
-button.onRapidClicks(() => console.log('User clicked rapidly'), 5, 1000)
+private debounce(func: (...args: any[]) => void, delay: number): (...args: any[]) => void
 ```
 
-### Detect User Inactivity
+- **Parameters:**
+  - `func` *(function)*: The function to debounce.
+  - `delay` *(number)*: Delay in milliseconds before executing the function.
 
-```typescript
-const activityTracker = new Human('#activityElement')
-activityTracker.onIdle(() => console.log('User is inactive'), 8000)
-```
+---
+
+### **Overall Benefits**
+
+- **Comprehensive Detection:**
+  - Covers a wide range of user behaviors, including hesitation, rapid actions, and inactivity.
+
+- **Customization:**
+  - Configurable thresholds and parameters for precise detection.
+
+- **Type Safety:**
+  - Fully typed in TypeScript for robust development.
+
+- **Ease of Use:**
+  - Chainable methods and detailed events simplify integration.
